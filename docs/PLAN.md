@@ -12,7 +12,8 @@
 | `/guides/` | Answer questions people search for | Read, then register |
 | `/contact/` | General enquiries | Call or write |
 | `/crm/` | Working CRM demo, hidden from search | Try the flow |
-| `/present/` | CRM slides, hidden from search | Present to a team |
+| `/present/` | Animated slides: how the WhatsApp CRM works | Present to a team |
+| `/present/app/` | Animated slides: how the app works | Register |
 
 Register, login, privacy, terms and cookies still link to the live site.
 

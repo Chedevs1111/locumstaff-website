@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { automations as seedRules, chats as seedChats, locums, shifts as seedShifts, type Chat, type Message } from '@/lib/crm-data'
 import { blockers, claim, credentialState, privacyIssue, type Shift } from '@/lib/crm-rules'
 import { chapters, type View } from '@/lib/tour'
@@ -11,6 +12,12 @@ const columns: [Shift['status'], string][] = [['open', 'Open'], ['offered', 'Off
 const locumName = (id?: string) => locums.find(l => l.id === id)?.name
 const days = (n: number) => n <= 0 ? 'Expired' : `${n} days`
 const initials = (name: string) => name.replace(/^(Dr|Sr) /, '').split(' ').map(w => w[0]).slice(0, 2).join('')
+
+/** Runs a state change as a view transition, so shift cards glide to their new place. */
+function glide(change: () => void) {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return change()
+  document.startViewTransition(() => flushSync(change)).ready.catch(() => {}) // a newer change can skip this one
+}
 
 export function Crm() {
   const [view, setView] = useState<View>('today')
@@ -37,7 +44,7 @@ export function Crm() {
     return () => { removeEventListener('hashchange', read); pending.forEach(clearTimeout) }
   }, [])
 
-  const go = (v: View) => { history.replaceState(null, '', `#${v}`); setView(v) }
+  const go = (v: View) => { history.replaceState(null, '', `#${v}`); glide(() => setView(v)) }
   const tourTo = (i: number | null) => { setTour(i); if (i !== null) go(chapters[i].view) }
   const saveShifts = (next: Shift[]) => { shiftsRef.current = next; setShifts(next) }
   const patchShift = (s: Shift) => saveShifts(shiftsRef.current.map(x => x.id === s.id ? s : x))
@@ -77,7 +84,7 @@ export function Crm() {
   }
 
   function confirm(shift: Shift) {
-    patchShift({ ...shift, status: 'filled' })
+    glide(() => patchShift({ ...shift, status: 'filled' }))
     if (shift.locumId) post(shift.locumId, { from: 'us', text: `Confirmed: ${shift.facility}, ${shift.when.toLowerCase()}, ${shift.hours}.` })
   }
 
@@ -94,7 +101,7 @@ export function Crm() {
   return (
     <div className="crm">
       <nav className="rail" aria-label="CRM">
-        <Link href="/" className="rail-logo" aria-label="Back to the LocumStaff site"><Mark size={30} /></Link>
+        <Link href="/" className="rail-logo" aria-label="Back to the LocumStaff site"><Mark size={34} animate /></Link>
         {views.map(([id, label]) => (
           <button key={id} aria-current={view === id ? 'page' : undefined} className={tour !== null && view === id ? 'spot' : ''} onClick={() => go(id)}>
             {label}{id === 'inbox' && unread > 0 && <em aria-label={`${unread} unread`}>{unread}</em>}
@@ -129,7 +136,7 @@ function Credential({ n, label }: { n: number; label?: string }) {
 }
 
 function ShiftCard({ shift: s, onOffer, onConfirm }: { shift: Shift; onOffer: (id: string) => void; onConfirm: (s: Shift) => void }) {
-  return <article className="shift"><strong>{s.facility}</strong><span>{s.role}, {s.city}</span><span>{s.when}, {s.hours}</span>
+  return <article className={`shift is-${s.status}`} style={{ viewTransitionName: `shift-${s.id}` }}><strong>{s.facility}</strong><span>{s.role}, {s.city}</span><span>{s.when}, {s.hours}</span>
     {s.locumId && <span className="who">{locumName(s.locumId)}</span>}
     {s.status === 'open' && <button className="primary" onClick={() => onOffer(s.id)}>Find cover</button>}
     {s.status === 'held' && <button className="primary" onClick={() => onConfirm(s)}>Confirm booking</button>}
@@ -194,6 +201,6 @@ function Offer({ shifts, shift, replies, onPick, onSend, onConfirm }: { shifts: 
         {shift.status === 'filled' && <div className="held"><p><strong>Filled.</strong> {locumName(shift.locumId)} is booked.</p></div>}
       </div>
     </div>
-    <ul className="match">{rows.map(({ l, why }) => <li key={l.id} className={why.length ? 'no' : ''}><span className="avatar">{initials(l.name)}</span><span><strong>{l.name}</strong><small>{l.role}, {l.city}</small></span><span className="result">{replies[l.id] ?? (why.length ? why.join(', ') : 'Can take it')}</span></li>)}</ul>
+    <ul className="match">{rows.map(({ l, why }) => <li key={l.id} className={why.length ? 'no' : ''}><span className="avatar">{initials(l.name)}</span><span><strong>{l.name}</strong><small>{l.role}, {l.city}</small></span><span className="result" key={replies[l.id] ?? ''}>{replies[l.id] ?? (why.length ? why.join(', ') : 'Can take it')}</span></li>)}</ul>
   </div></section>
 }

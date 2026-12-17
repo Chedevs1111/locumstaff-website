@@ -16,7 +16,7 @@ export default function WhatsAppPage() {
   return <>
     <section className="page-head"><div className="wrap split">
       <div><h1>Fill shifts where your locums already reply</h1><p>A team inbox for WhatsApp, built around shifts and credentials. Offer, hold and confirm cover from one screen.</p>
-        <div className="actions"><Link className="btn btn-gold" href="/crm/#tour">Take the guided tour</Link><Link className="btn btn-outline" href="/present/">View as slides</Link></div></div>
+        <div className="actions"><Link className="btn btn-gold" href="/crm/#tour">Take the guided tour</Link><Link className="btn btn-outline" href="/present/">Watch how it works</Link></div></div>
       <div style={{ color: 'var(--ink)' }}><ChatPreview /></div>
     </div></section>
     <div className="wrap">{chapters.map(c => <section className="chapter" key={c.view}>

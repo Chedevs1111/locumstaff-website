@@ -5,6 +5,7 @@ import { HeroFilm } from '@/components/HeroFilm'
 import { HowItWorks } from '@/components/HowItWorks'
 import { OfficeMap } from '@/components/OfficeMap'
 import { Roster } from '@/components/Roster'
+import { Stories } from '@/components/Stories'
 import { site } from '@/lib/site'
 
 const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'LocumSTAFF (Pty) Ltd', url: site.url, telephone: '+27800014779', address: { '@type': 'PostalAddress', streetAddress: '29 Sotogrande Street, Silver Lakes', addressLocality: 'Pretoria', postalCode: '0081', addressCountry: 'ZA' }, areaServed: 'South Africa' }
@@ -28,6 +29,11 @@ export default function Home() {
       </div></section>
 
       <section className="section wrap"><HowItWorks /></section>
+
+      <section className="section wrap">
+        <div className="intro"><h2>See it in motion</h2><p>Two short presentations. Press play or use the arrow keys.</p></div>
+        <Stories />
+      </section>
 
       <section className="section wrap">
         <div className="intro"><h2>Who we staff</h2><p>Turn a card over to see what to have ready.</p></div>
