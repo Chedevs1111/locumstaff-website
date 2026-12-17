@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "wacrm": {
+      "command": "npx",
+      "args": ["-y", "wacrm-mcp@0.1.0"],
+      "env": {
+        "WACRM_BASE_URL": "${WACRM_BASE_URL:-http://localhost:3000}",
+        "WACRM_API_KEY": "${WACRM_API_KEY:-}"
+      }
+    },
+    "openwa": {
+      "type": "http",
+      "url": "http://localhost:2785/mcp",
+      "headers": { "Authorization": "Bearer ${OPENWA_API_KEY:-}" }
+    }
+  }
+}
