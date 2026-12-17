@@ -1,0 +1,3 @@
+# Keep search engines off the temporary address. This stops applying once the site has its own domain.
+https://:name.:account.workers.dev/*
+  X-Robots-Tag: noindex

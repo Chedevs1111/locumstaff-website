@@ -1,5 +1,7 @@
 export const site = {
   url: 'https://locumstaff.co.za',
+  // Where this site is hosted now. Change it when the site moves to its own domain.
+  host: 'https://locumstaff.che-df2.workers.dev',
   register: 'https://locumstaff.co.za/register',
   login: 'https://locumstaff.co.za/login',
   ios: 'https://apps.apple.com/za/app/locumstaff/id6796784093',

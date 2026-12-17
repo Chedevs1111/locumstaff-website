@@ -1,0 +1,6 @@
+// Hosting on Cloudflare. Publish with: npm run build && npx wrangler deploy
+{
+  "name": "locumstaff",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./out", "not_found_handling": "404-page" }
+}
