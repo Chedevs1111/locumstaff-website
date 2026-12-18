@@ -36,7 +36,7 @@ const link = [
 const shots = [
   ['profile', 'The business profile', 'Who you are, when you’re open and how to stop messages.'],
   ['start', 'A new chat', 'Four buttons help people say what they need.'],
-  ['practice', 'A practice needs cover', 'Two taps give your team the role and the day.'],
+  ['practice', 'A practice needs cover', 'Two taps give your team the town and the day.'],
   ['offer', 'A locum says yes', 'The shift is held while you check with the practice.'],
 ]
 
@@ -50,7 +50,7 @@ export default function WhatsAppBusinessPage() {
 
     <section className="section wrap" id="try"><div className="intro"><h2>Try the chat</h2><p>Tap the buttons as a practice or a locum would. The panel shows what reaches your team. Nothing is sent to WhatsApp.</p></div><WaDemo /></section>
 
-    <section className="wa-band"><div className="section wrap"><h2>Screenshots</h2><div className="wa-shots">{shots.map(([id, t, d]) => <figure key={id}><img src={`/wa/${id}.webp`} alt={`Preview: ${t}`} width={720} height={1400} loading="lazy" /><figcaption><strong>{t}</strong>{d}</figcaption></figure>)}</div></div></section>
+    <section className="wa-band"><div className="section wrap"><h2>Screenshots</h2><div className="wa-shots">{shots.map(([id, t, d]) => <figure key={id}><img src={`/wa/${id}.webp`} alt={`Preview: ${t}`} width={672} height={1286} loading="lazy" /><figcaption><strong>{t}</strong>{d}</figcaption></figure>)}</div></div></section>
 
     <section className="section wrap"><h2>The new look, ready to paste</h2>
       <div className="wa-field"><div><h3>Profile photo</h3><small>WhatsApp crops it to a circle</small></div><p><img src="/wa/avatar.png" alt="The LocumStaff stethoscope on deep green" width={120} height={120} style={{ borderRadius: '50%' }} /></p><a className="btn btn-dark btn-small" href="/wa/avatar.png" download="locumstaff-whatsapp.png">Download</a></div>

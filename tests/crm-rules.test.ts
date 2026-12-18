@@ -2,15 +2,15 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { blockers, claim, credentialState, privacyIssue, type Locum, type Shift } from '../lib/crm-rules.ts'
 
-const locum: Locum = { id: 'l1', name: 'A', role: 'GP', city: 'Pretoria', province: 'Gauteng', council: 'HPCSA', registrationDays: 90, indemnityDays: 90, optedIn: true }
-const shift: Shift = { id: 's1', facility: 'F', role: 'GP', city: 'Centurion', province: 'Gauteng', when: 'Tomorrow', hours: '08:00–17:00', status: 'offered' }
+const locum: Locum = { id: 'l1', name: 'A', city: 'Pretoria', province: 'Gauteng', registrationDays: 90, indemnityDays: 90, optedIn: true }
+const shift: Shift = { id: 's1', facility: 'F', city: 'Centurion', province: 'Gauteng', when: 'Tomorrow', hours: '08:00–17:00', status: 'offered' }
 
 test('a verified, opted-in, matching locum has no blockers', () => assert.deepEqual(blockers(locum, shift), []))
 test('expired registration blocks an offer, including on the expiry day', () => {
   assert.deepEqual(blockers({ ...locum, registrationDays: 0 }, shift), ['HPCSA registration expired'])
 })
 test('every blocker is reported', () => {
-  assert.equal(blockers({ ...locum, role: 'Dentist', province: 'Limpopo', registrationDays: -1, indemnityDays: -1, optedIn: false }, shift).length, 5)
+  assert.equal(blockers({ ...locum, province: 'Limpopo', registrationDays: -1, indemnityDays: -1, optedIn: false }, shift).length, 4)
 })
 test('only the first YES wins the shift', () => {
   const first = claim(shift, 'l1')

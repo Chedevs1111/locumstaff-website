@@ -12,7 +12,7 @@ export function WaDemo() {
   const [effects, setEffects] = useState<Effect[]>([])
   const [options, setOptions] = useState(starters)
   const [typing, setTyping] = useState(false)
-  const picked = useRef({ role: '', when: '' })
+  const picked = useRef({ place: '', when: '' })
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const scroll = useRef<HTMLDivElement>(null)
 
@@ -20,10 +20,10 @@ export function WaDemo() {
   useEffect(() => { scroll.current?.scrollTo({ top: scroll.current.scrollHeight, behavior: 'smooth' }) }, [lines, typing])
 
   const choose = (label: string, next: string) => {
-    if (next === 'when') picked.current.role = label
+    if (next === 'when') picked.current.place = label
     if (next === 'needDone') picked.current.when = label.toLowerCase()
     const step = steps[next]
-    const fill = (t: string) => t.replace('{role}', picked.current.role).replace('{when}', picked.current.when)
+    const fill = (t: string) => t.replace('{place}', picked.current.place).replace('{when}', picked.current.when)
     setLines(l => [...l, { who: 'them', text: label }])
     setOptions([])
     setTyping(true)

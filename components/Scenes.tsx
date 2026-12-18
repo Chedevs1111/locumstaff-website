@@ -78,7 +78,7 @@ export function InboxScene() {
 }
 
 export function OfferScene() {
-  const rows: [string, string, string, boolean][] = [['NK', 'Dr Naledi Khumalo', 'Can take it', true], ['PV', 'Dr Pieter Venter', 'Can take it', true], ['SD', 'Dr Sipho Dlamini', 'Registration expired', false], ['LM', 'Sr Lerato Mokoena', 'Different profession', false], ['TM', 'Dr Thabo Molefe', 'No WhatsApp opt-in', false]]
+  const rows: [string, string, string, boolean][] = [['NK', 'Dr Naledi Khumalo', 'Can take it', true], ['PV', 'Dr Pieter Venter', 'Can take it', true], ['SD', 'Dr Sipho Dlamini', 'Registration expired', false], ['JB', 'Dr Johan Botha', 'Outside the province', false], ['TM', 'Dr Thabo Molefe', 'No WhatsApp opt-in', false]]
   return <div className="list scan">
     {rows.map(([f, n, why, ok], i) => <div key={f} className={`card person-row up ${ok ? '' : 'out late'}`} style={at(0.15 + i * 0.1)}><Face>{f}</Face><strong>{n}</strong>{ok ? <span className="ok pop" style={at(1.3 + i * 0.35)}><Tick d={1.3 + i * 0.35} />{why}</span> : <em className="pop" style={at(1.3 + i * 0.35)}>{why}</em>}</div>)}
     <span className="beam" style={at(1)} />
@@ -96,7 +96,7 @@ export function RaceScene() {
 }
 
 export function BoardScene() {
-  return <div className="s-board">{['Looking for cover', 'Confirm now', 'Filled'].map((c, i) => <div key={c}><b>{c}</b>{i !== 1 && <div className="card up" style={at(0.2 + i * 0.1)}><strong>{i ? 'Hatfield Medical' : 'Harbour Pharmacy'}</strong><span>{i ? 'GP, Pretoria' : 'Pharmacist, Durban'}</span></div>}</div>)}
+  return <div className="s-board">{['Looking for cover', 'Confirm now', 'Filled'].map((c, i) => <div key={c}><b>{c}</b>{i !== 1 && <div className="card up" style={at(0.2 + i * 0.1)}><strong>{i ? 'Hatfield Medical' : 'Harbour Family Practice'}</strong><span>{i ? 'GP, Pretoria' : 'GP, Durban'}</span></div>}</div>)}
     <div className="card mover"><strong>Irene Family Practice</strong><span>GP, Centurion</span><em><i>Offers sent</i><i>Dr Khumalo said yes</i><i>Dr Khumalo is booked</i></em></div>
   </div>
 }
@@ -110,7 +110,7 @@ export function PrivateScene() {
 }
 
 export function ExpiryScene() {
-  return <div className="list">{([['NK', 'Dr Naledi Khumalo', 214, ''], ['JB', 'Sr Johan Botha', 25, 'soon'], ['AP', 'Dr Aisha Patel', 18, 'soon'], ['SD', 'Dr Sipho Dlamini', 0, 'gone']] as const).map(([f, n, days, state], i) =>
+  return <div className="list">{([['NK', 'Dr Naledi Khumalo', 214, ''], ['JB', 'Dr Johan Botha', 25, 'soon'], ['AP', 'Dr Aisha Patel', 18, 'soon'], ['SD', 'Dr Sipho Dlamini', 0, 'gone']] as const).map(([f, n, days, state], i) =>
     <div key={f} className="card person-row up" style={at(0.2 + i * 0.15)}><Face>{f}</Face><span className="wide"><strong>{n}</strong><span className={`meter ${state}`}><i style={{ ...at(0.8 + i * 0.25), width: `${Math.max(3, Math.min(100, days / 2.2))}%` }} /></span></span><em className={`pop ${state || 'fine'}`} style={at(1.5 + i * 0.25)}>{days ? `${days} days left` : 'Expired: no offers'}</em></div>)}</div>
 }
 

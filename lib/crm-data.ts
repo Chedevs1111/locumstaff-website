@@ -1,23 +1,23 @@
 import type { Locum, Shift } from './crm-rules'
 
-// Fictional people and facilities, for the demo only.
+// Fictional GPs and practices, for the demo only.
 export const locums: Locum[] = [
-  { id: 'l1', name: 'Dr Naledi Khumalo', role: 'GP', city: 'Centurion', province: 'Gauteng', council: 'HPCSA', registrationDays: 214, indemnityDays: 180, optedIn: true },
-  { id: 'l2', name: 'Dr Pieter Venter', role: 'GP', city: 'Pretoria', province: 'Gauteng', council: 'HPCSA', registrationDays: 120, indemnityDays: 96, optedIn: true },
-  { id: 'l3', name: 'Dr Aisha Patel', role: 'GP', city: 'Midrand', province: 'Gauteng', council: 'HPCSA', registrationDays: 18, indemnityDays: 200, optedIn: true },
-  { id: 'l4', name: 'Dr Sipho Dlamini', role: 'GP', city: 'Sandton', province: 'Gauteng', council: 'HPCSA', registrationDays: -6, indemnityDays: 41, optedIn: true },
-  { id: 'l5', name: 'Sr Lerato Mokoena', role: 'Nurse', city: 'Soweto', province: 'Gauteng', council: 'SANC', registrationDays: 88, indemnityDays: 88, optedIn: true },
-  { id: 'l6', name: 'Sr Johan Botha', role: 'Nurse', city: 'Cape Town', province: 'Western Cape', council: 'SANC', registrationDays: 140, indemnityDays: 25, optedIn: true },
-  { id: 'l7', name: 'Priya Naidoo', role: 'Pharmacist', city: 'Durban', province: 'KwaZulu-Natal', council: 'SAPC', registrationDays: 260, indemnityDays: 230, optedIn: true },
-  { id: 'l8', name: 'Dr Thabo Molefe', role: 'GP', city: 'Pretoria', province: 'Gauteng', council: 'HPCSA', registrationDays: 300, indemnityDays: 150, optedIn: false },
+  { id: 'l1', name: 'Dr Naledi Khumalo', city: 'Centurion', province: 'Gauteng', registrationDays: 214, indemnityDays: 180, optedIn: true },
+  { id: 'l2', name: 'Dr Pieter Venter', city: 'Pretoria', province: 'Gauteng', registrationDays: 120, indemnityDays: 96, optedIn: true },
+  { id: 'l3', name: 'Dr Aisha Patel', city: 'Midrand', province: 'Gauteng', registrationDays: 18, indemnityDays: 200, optedIn: true },
+  { id: 'l4', name: 'Dr Sipho Dlamini', city: 'Sandton', province: 'Gauteng', registrationDays: -6, indemnityDays: 41, optedIn: true },
+  { id: 'l5', name: 'Dr Lerato Mokoena', city: 'Soweto', province: 'Gauteng', registrationDays: 88, indemnityDays: 88, optedIn: true },
+  { id: 'l6', name: 'Dr Johan Botha', city: 'Cape Town', province: 'Western Cape', registrationDays: 140, indemnityDays: 25, optedIn: true },
+  { id: 'l7', name: 'Dr Priya Naidoo', city: 'Durban', province: 'KwaZulu-Natal', registrationDays: 260, indemnityDays: 230, optedIn: true },
+  { id: 'l8', name: 'Dr Thabo Molefe', city: 'Pretoria', province: 'Gauteng', registrationDays: 300, indemnityDays: 150, optedIn: false },
 ]
 
 export const shifts: Shift[] = [
-  { id: 's1', facility: 'Irene Family Practice', role: 'GP', city: 'Centurion', province: 'Gauteng', when: 'Tomorrow', hours: '08:00–17:00', status: 'open' },
-  { id: 's2', facility: 'Harbour Pharmacy', role: 'Pharmacist', city: 'Durban', province: 'KwaZulu-Natal', when: 'Saturday', hours: '09:00–14:00', status: 'open' },
-  { id: 's3', facility: 'Vilakazi Day Clinic', role: 'Nurse', city: 'Soweto', province: 'Gauteng', when: 'Friday', hours: '07:00–19:00', status: 'offered' },
-  { id: 's4', facility: 'Sea Point Nursing', role: 'Nurse', city: 'Cape Town', province: 'Western Cape', when: 'Monday', hours: '07:00–19:00', status: 'held', locumId: 'l6' },
-  { id: 's5', facility: 'Hatfield Medical', role: 'GP', city: 'Pretoria', province: 'Gauteng', when: 'Today', hours: '08:00–17:00', status: 'filled', locumId: 'l2' },
+  { id: 's1', facility: 'Irene Family Practice', city: 'Centurion', province: 'Gauteng', when: 'Tomorrow', hours: '08:00–17:00', status: 'open' },
+  { id: 's2', facility: 'Harbour Family Practice', city: 'Durban', province: 'KwaZulu-Natal', when: 'Saturday', hours: '09:00–14:00', status: 'open' },
+  { id: 's3', facility: 'Vilakazi Family Practice', city: 'Soweto', province: 'Gauteng', when: 'Friday', hours: '08:00–18:00', status: 'offered' },
+  { id: 's4', facility: 'Sea Point Family Practice', city: 'Cape Town', province: 'Western Cape', when: 'Monday', hours: '08:00–18:00', status: 'held', locumId: 'l6' },
+  { id: 's5', facility: 'Hatfield Medical', city: 'Pretoria', province: 'Gauteng', when: 'Today', hours: '08:00–17:00', status: 'filled', locumId: 'l2' },
 ]
 
 export type Message = { from: 'us' | 'them' | 'auto' | 'note'; text: string; at: string }

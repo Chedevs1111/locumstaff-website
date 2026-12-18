@@ -1,5 +1,7 @@
 # LocumStaff website
 
+Locum GPs for South African practices.
+
 | Live link | What it is |
 |---|---|
 | [Website](https://locumstaff.che-df2.workers.dev/) | The public site |

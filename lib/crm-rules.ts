@@ -1,13 +1,12 @@
 export type Locum = {
-  id: string; name: string; role: string; city: string; province: string
-  council: 'HPCSA' | 'SANC' | 'SAPC'
-  registrationDays: number // days until the council registration expires
+  id: string; name: string; city: string; province: string
+  registrationDays: number // days until the HPCSA registration expires
   indemnityDays: number // days until professional indemnity expires
   optedIn: boolean
 }
 
 export type Shift = {
-  id: string; facility: string; role: string; city: string; province: string
+  id: string; facility: string; city: string; province: string
   when: string; hours: string
   status: 'open' | 'offered' | 'held' | 'filled'
   locumId?: string
@@ -16,9 +15,8 @@ export type Shift = {
 /** Reasons a locum may not be offered a shift. An empty list means they can be. */
 export function blockers(l: Locum, s: Shift): string[] {
   const out: string[] = []
-  if (l.role !== s.role) out.push('Different profession')
   if (l.province !== s.province) out.push('Outside the province')
-  if (l.registrationDays <= 0) out.push(`${l.council} registration expired`)
+  if (l.registrationDays <= 0) out.push('HPCSA registration expired')
   if (l.indemnityDays <= 0) out.push('Indemnity cover expired')
   if (!l.optedIn) out.push('No WhatsApp opt-in')
   return out

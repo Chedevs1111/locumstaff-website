@@ -7,8 +7,8 @@ const mona = Mona_Sans({ subsets: ['latin'], axes: ['wdth'], variable: '--font-m
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.host),
-  title: { default: 'LocumStaff | Verified locums for South African practices', template: '%s | LocumStaff' },
-  description: 'Post a shift and fill it with a verified locum. Staffing for GP, dental, pharmacy and nursing practices, hospitals and clinics across South Africa.',
+  title: { default: 'LocumStaff | Verified locum GPs for South African practices', template: '%s | LocumStaff' },
+  description: 'Post a GP shift and fill it with a verified locum GP. Cover for general practices across South Africa.',
   openGraph: { siteName: 'LocumStaff', locale: 'en_ZA', type: 'website', images: ['/brand/social.png'] },
 }
 

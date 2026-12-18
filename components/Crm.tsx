@@ -11,7 +11,7 @@ const views: [View, string][] = [['today', 'Today'], ['inbox', 'Inbox'], ['shift
 const columns: [Shift['status'], string][] = [['open', 'Open'], ['offered', 'Offered'], ['held', 'Held'], ['filled', 'Filled']]
 const locumName = (id?: string) => locums.find(l => l.id === id)?.name
 const days = (n: number) => n <= 0 ? 'Expired' : `${n} days`
-const initials = (name: string) => name.replace(/^(Dr|Sr) /, '').split(' ').map(w => w[0]).slice(0, 2).join('')
+const initials = (name: string) => name.replace(/^Dr /, '').split(' ').map(w => w[0]).slice(0, 2).join('')
 
 /** Runs a state change as a view transition, so shift cards glide to their new place. */
 function glide(change: () => void) {
@@ -53,7 +53,7 @@ export function Crm() {
     setChats(cs => {
       const known = cs.find(c => c.id === id)
       const l = locums.find(x => x.id === id)
-      const base: Chat | undefined = known ?? (l && { id, name: l.name, about: `${l.role}, ${l.city}`, locumId: id, unread: 0, owner: 'You', windowOpen: false, messages: [] })
+      const base: Chat | undefined = known ?? (l && { id, name: l.name, about: `GP, ${l.city}`, locumId: id, unread: 0, owner: 'You', windowOpen: false, messages: [] })
       if (!base) return cs
       const theirs = message.from === 'them'
       const next = { ...base, unread: base.unread + (theirs ? 1 : 0), windowOpen: base.windowOpen || theirs, messages: [...base.messages, { ...message, at: 'Now' }] }
@@ -71,7 +71,7 @@ export function Crm() {
     const matches = locums.filter(l => blockers(l, shift).length === 0)
     patchShift({ ...shift, status: 'offered' })
     setReplies(Object.fromEntries(matches.map(l => [l.id, 'Delivered'])))
-    matches.forEach(l => post(l.id, { from: 'us', text: `${shift.role} shift in ${shift.city}, ${shift.when.toLowerCase()}, ${shift.hours}. Reply YES to take it.` }))
+    matches.forEach(l => post(l.id, { from: 'us', text: `GP shift in ${shift.city}, ${shift.when.toLowerCase()}, ${shift.hours}. Reply YES to take it.` }))
     // Simulated replies: every match answers YES in turn, and only the first can hold the shift.
     matches.forEach((l, i) => timers.current.push(setTimeout(() => {
       const current = shiftsRef.current.find(s => s.id === shift.id)!
@@ -117,8 +117,8 @@ export function Crm() {
           return <div key={status} className={`column ${status}`}><h2>{label} <small>{list.length}</small></h2>{list.map(s => <ShiftCard key={s.id} shift={s} onOffer={startOffer} onConfirm={confirm} />)}{!list.length && <p className="empty">None right now</p>}</div>
         })}</div></section>}
         {view === 'offer' && <Offer shifts={shifts} shift={offer} replies={replies} onPick={id => { setOfferId(id); setReplies({}) }} onSend={sendOffer} onConfirm={confirm} />}
-        {view === 'locums' && <section className="pane"><h1>Locums</h1><div className="table-scroll"><table><thead><tr><th>Name</th><th>Profession</th><th>Area</th><th>Registration</th><th>Indemnity</th><th>WhatsApp</th></tr></thead><tbody>
-          {locums.map(l => <tr key={l.id}><td><strong>{l.name}</strong></td><td>{l.role}</td><td>{l.city}</td><td><Credential label={l.council} n={l.registrationDays} /></td><td><Credential n={l.indemnityDays} /></td><td>{l.optedIn ? 'Opted in' : 'No opt-in'}</td></tr>)}
+        {view === 'locums' && <section className="pane"><h1>Locums</h1><div className="table-scroll"><table><thead><tr><th>Name</th><th>Area</th><th>Registration</th><th>Indemnity</th><th>WhatsApp</th></tr></thead><tbody>
+          {locums.map(l => <tr key={l.id}><td><strong>{l.name}</strong></td><td>{l.city}</td><td><Credential label="HPCSA" n={l.registrationDays} /></td><td><Credential n={l.indemnityDays} /></td><td>{l.optedIn ? 'Opted in' : 'No opt-in'}</td></tr>)}
         </tbody></table></div></section>}
         {view === 'automations' && <section className="pane"><h1>Automations</h1><ul className="rules">{rules.map(r => <li key={r.id}><div><strong>{r.name}</strong><p><b>When</b> {r.when}</p><p><b>Then</b> {r.then}</p></div>
           <button role="switch" aria-checked={r.on} aria-label={r.name} onClick={() => setRules(rs => rs.map(x => x.id === r.id ? { ...x, on: !x.on } : x))}><i /></button></li>)}</ul></section>}
@@ -136,7 +136,7 @@ function Credential({ n, label }: { n: number; label?: string }) {
 }
 
 function ShiftCard({ shift: s, onOffer, onConfirm }: { shift: Shift; onOffer: (id: string) => void; onConfirm: (s: Shift) => void }) {
-  return <article className={`shift is-${s.status}`} style={{ viewTransitionName: `shift-${s.id}` }}><strong>{s.facility}</strong><span>{s.role}, {s.city}</span><span>{s.when}, {s.hours}</span>
+  return <article className={`shift is-${s.status}`} style={{ viewTransitionName: `shift-${s.id}` }}><strong>{s.facility}</strong><span>GP, {s.city}</span><span>{s.when}, {s.hours}</span>
     {s.locumId && <span className="who">{locumName(s.locumId)}</span>}
     {s.status === 'open' && <button className="primary" onClick={() => onOffer(s.id)}>Find cover</button>}
     {s.status === 'held' && <button className="primary" onClick={() => onConfirm(s)}>Confirm booking</button>}
@@ -149,7 +149,7 @@ function Today({ shifts, unreadChats, expiring, onOffer, onChat, onConfirm, onLo
     <div className="today">
       <div><h2>Shifts that need you <small>{todo.length}</small></h2>{todo.map(s => <ShiftCard key={s.id} shift={s} onOffer={onOffer} onConfirm={onConfirm} />)}{!todo.length && <p className="empty">Every shift is covered.</p>}</div>
       <div><h2>Waiting for a reply <small>{unreadChats.length}</small></h2>{unreadChats.map(c => <button key={c.id} className="row" onClick={() => onChat(c.id)}><span className="avatar">{initials(c.name)}</span><span><strong>{c.name}</strong><small>{c.messages.at(-1)!.text}</small></span></button>)}{!unreadChats.length && <p className="empty">All caught up.</p>}</div>
-      <div><h2>Credentials to chase <small>{expiring.length}</small></h2>{expiring.map(l => <button key={l.id} className="row" onClick={onLocums}><span className="avatar">{initials(l.name)}</span><span><strong>{l.name}</strong><small>{l.registrationDays <= l.indemnityDays ? `${l.council} registration` : 'Indemnity cover'}</small></span><Credential n={Math.min(l.registrationDays, l.indemnityDays)} /></button>)}</div>
+      <div><h2>Credentials to chase <small>{expiring.length}</small></h2>{expiring.map(l => <button key={l.id} className="row" onClick={onLocums}><span className="avatar">{initials(l.name)}</span><span><strong>{l.name}</strong><small>{l.registrationDays <= l.indemnityDays ? 'HPCSA registration' : 'Indemnity cover'}</small></span><Credential n={Math.min(l.registrationDays, l.indemnityDays)} /></button>)}</div>
     </div></section>
 }
 
@@ -183,7 +183,7 @@ function Inbox({ chats, chatId, open, onOpen, onBack, onPost, onAssign }: { chat
       </form>
     </div>
     <aside className="person"><span className="avatar big">{initials(chat.name)}</span><strong>{chat.name}</strong><span>{chat.about}</span>
-      {locum ? <dl><dt>{locum.council} registration</dt><dd><Credential n={locum.registrationDays} /></dd><dt>Indemnity cover</dt><dd><Credential n={locum.indemnityDays} /></dd><dt>WhatsApp</dt><dd>{locum.optedIn ? 'Opted in' : 'No opt-in'}</dd></dl> : <p>Practice contact. Shift requests from this chat are logged automatically.</p>}</aside>
+      {locum ? <dl><dt>HPCSA registration</dt><dd><Credential n={locum.registrationDays} /></dd><dt>Indemnity cover</dt><dd><Credential n={locum.indemnityDays} /></dd><dt>WhatsApp</dt><dd>{locum.optedIn ? 'Opted in' : 'No opt-in'}</dd></dl> : <p>Practice contact. Shift requests from this chat are logged automatically.</p>}</aside>
   </section>
 }
 
@@ -193,7 +193,7 @@ function Offer({ shifts, shift, replies, onPick, onSend, onConfirm }: { shifts: 
   return <section className="pane"><h1>Offer a shift</h1><div className="offer">
     <div>
       <label>Shift<select value={shift.id} onChange={e => onPick(e.target.value)}>{shifts.map(s => <option key={s.id} value={s.id}>{s.facility}, {s.when}</option>)}</select></label>
-      <div className="bubble">{shift.role} shift in {shift.city}, {shift.when.toLowerCase()}, {shift.hours}. Reply YES to take it.</div>
+      <div className="bubble">GP shift in {shift.city}, {shift.when.toLowerCase()}, {shift.hours}. Reply YES to take it.</div>
       {shift.status === 'open' && <button className="primary" disabled={!matches.length} onClick={() => onSend(shift)}>Send to {matches.length} {matches.length === 1 ? 'locum' : 'locums'}</button>}
       <div role="status">
         {shift.status === 'offered' && <p className="notice">Offer sent. The first YES holds the shift.</p>}
@@ -201,6 +201,6 @@ function Offer({ shifts, shift, replies, onPick, onSend, onConfirm }: { shifts: 
         {shift.status === 'filled' && <div className="held"><p><strong>Filled.</strong> {locumName(shift.locumId)} is booked.</p></div>}
       </div>
     </div>
-    <ul className="match">{rows.map(({ l, why }) => <li key={l.id} className={why.length ? 'no' : ''}><span className="avatar">{initials(l.name)}</span><span><strong>{l.name}</strong><small>{l.role}, {l.city}</small></span><span className="result" key={replies[l.id] ?? ''}>{replies[l.id] ?? (why.length ? why.join(', ') : 'Can take it')}</span></li>)}</ul>
+    <ul className="match">{rows.map(({ l, why }) => <li key={l.id} className={why.length ? 'no' : ''}><span className="avatar">{initials(l.name)}</span><span><strong>{l.name}</strong><small>GP, {l.city}</small></span><span className="result" key={replies[l.id] ?? ''}>{replies[l.id] ?? (why.length ? why.join(', ') : 'Can take it')}</span></li>)}</ul>
   </div></section>
 }

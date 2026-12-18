@@ -1,13 +1,18 @@
 'use client'
 import { useState } from 'react'
 
-const cards = [
-  ['gp', 'General practice', 'Cover for leave, sick days and busy seasons.', ['HPCSA registration', 'Independent practice status', 'Indemnity cover']],
-  ['dental', 'Dental practice', 'Dentists, therapists and hygienists.', ['HPCSA registration', 'Category of practice', 'Indemnity cover']],
-  ['pharmacy', 'Pharmacy', 'Pharmacists and pharmacy assistants.', ['SAPC registration', 'Assistant category', 'Identity document']],
-  ['nursing', 'Nursing practice', 'Professional, enrolled and auxiliary nurses.', ['SANC registration', 'Current annual practising certificate', 'Specialty training']],
-  ['hospital', 'Hospitals and clinics', 'Ward, theatre and emergency cover.', ['Council registration', 'Unit experience', 'References']],
-] as const
+const cards = {
+  practices: [
+    ['consulting', 'Planned leave', 'Book cover before your doctor goes away.', ['Dates and hours', 'Your rate', 'Address and parking']],
+    ['phone', 'Sick days', 'Post the shift as soon as you know.', ['Start time', 'Your rate', 'Who to ask for on arrival']],
+    ['gp', 'Busy seasons', 'Add a GP while demand is high.', ['How many days', 'Your rate', 'Expected patient numbers']],
+  ],
+  locums: [
+    ['gp', 'HPCSA registration', 'We check this before your first booking.', ['Your registration number', 'Proof that it’s current']],
+    ['consulting', 'Independent practice', 'Shows you can work without supervision.', ['Your registration category', 'Any conditions on it']],
+    ['phone', 'Indemnity cover', 'It must be valid on the day of the shift.', ['Your certificate', 'Its expiry date']],
+  ],
+} as const
 
 // The card leans towards the pointer.
 const lean = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -16,11 +21,11 @@ const lean = (e: React.PointerEvent<HTMLButtonElement>) => {
   e.currentTarget.style.setProperty('--rx', `${(0.5 - (e.clientY - top) / height) * 10}deg`)
 }
 
-export function FlipCards() {
+export function FlipCards({ who }: { who: 'practices' | 'locums' }) {
   const [flipped, setFlipped] = useState<string | null>(null)
   return (
     <div className="flips">
-      {cards.map(([id, title, text, checks]) => (
+      {cards[who].map(([id, title, text, checks]) => (
         <button key={id} className="flip" onPointerMove={lean} aria-pressed={flipped === id} onClick={() => setFlipped(flipped === id ? null : id)}>
           <span className="flip-inner">
             <span className="flip-front"><img src={`/img/${id}.webp`} alt="" loading="lazy" /><strong>{title}</strong></span>

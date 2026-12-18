@@ -1,12 +1,14 @@
 # LocumStaff: site and growth plan
 
+**Focus for now: GPs only.** The site, presentations, demo and CRM screens offer no other profession.
+
 ## Site structure
 
 | Page | Job | Main action |
 |---|---|---|
 | `/` | Explain the service to both sides | Find a locum, or find shifts |
 | `/practices/` | Show practices the process and the checks | Register your practice |
-| `/locums/` | Show professionals what to have ready | Register, or get the app |
+| `/locums/` | Show GPs what to have ready | Register, or get the app |
 | `/groups/` | Multi-site enquiries | Request a quote |
 | `/whatsapp/` | Explain the WhatsApp CRM | Take the tour |
 | `/guides/` | Answer questions people search for | Read, then register |
@@ -17,7 +19,7 @@
 
 Register, login, privacy, terms and cookies still link to the live site.
 
-**Next pages:** one per profession and city where there are real shifts to show, for example "GP locums in Pretoria". Pages without real shifts would be thin copies of each other and can hurt search results.
+**Next pages:** one per city where there are real GP shifts to show, for example "GP locums in Pretoria". Pages without real shifts would be thin copies of each other and can hurt search results.
 
 ## Problems on the current live site
 
@@ -37,7 +39,7 @@ The new site has no user numbers or testimonials. Add them when you can prove th
 - Choose the numbers to track: shifts posted, share filled, hours to fill, and repeat bookings.
 
 ### 2. Fill one area well
-- Pick one profession in one area, such as GPs in Pretoria. Practices come back when shifts get filled, and that needs enough locums nearby.
+- Start with GPs in one area, such as Pretoria. Practices come back when shifts get filled, and that needs enough locums nearby.
 - Call past practices. Offer to post their next shift for them.
 - After each filled shift, ask both sides for a review and an introduction.
 
@@ -60,7 +62,7 @@ OpenWA's own README advises using the official API where compliance matters, inc
 
 ### What the demo adds to wacrm
 - Shifts that move from open to offered, held and filled.
-- Offers that go only to locums with the right profession, province, opt-in and current credentials.
+- Offers that go only to locums with the right province, opt-in and current credentials.
 - The first YES holds the shift; everyone else is told it is taken.
 - Registration and indemnity expiry beside each chat.
 - A block on 13-digit ID numbers, and a warning on patient wording.
@@ -91,7 +93,7 @@ Both are read-only by default. Keep them that way until you trust the setup. Cha
 | Anthropic `healthcare` plugin | Clinical and insurance tasks | Available; built around US systems |
 | Nimble `healthcare-providers-verify` | Provider checks | Installed; US registers only |
 
-No skill found covers HPCSA, SANC, SAPC or POPIA. The most useful addition would be a custom one that holds your own checking steps for each council, what to do when a credential lapses, and what may be sent on WhatsApp.
+No skill found covers HPCSA or POPIA. The most useful addition would be a custom one that holds your own HPCSA checking steps, what to do when a credential lapses, and what may be sent on WhatsApp.
 
 ## Media
 

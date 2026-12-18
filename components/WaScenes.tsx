@@ -19,13 +19,13 @@ export const ProfileScene = () => <div className="w-center up" style={at(0.2)}><
 export function StartScene() {
   return <div className="w-center"><Phone><ChatHead /><div className="wa-chat"><div className="wa-options">
     {starters.map(([label], i) => <span key={label} className={`wa-option pop ${i ? '' : 'w-pick'}`} style={at(0.5 + i * 0.35)}>{label}</span>)}</div>
-    <p className="wa-msg them pop" style={at(3.2)}>{starters[0][0]}</p><p className="wa-msg us pop" style={at(4.2)}>{steps.role.say}</p></div></Phone></div>
+    <p className="wa-msg them pop" style={at(3.2)}>{starters[0][0]}</p><p className="wa-msg us pop" style={at(4.2)}>{steps.place.say}</p></div></Phone></div>
 }
 
 export function SortScene() {
   return <div className="w-sort">
-    <div className="chat">{[['them', 'I need a locum', 0.3], ['us', steps.role.say, 1.1], ['them', 'General practitioner', 2.2], ['us', steps.when.say, 3], ['them', 'Tomorrow', 4.1]].map(([who, t, d]) => <p key={t} className={`${who} pop`} style={at(Number(d))}>{t}</p>)}</div>
-    <div className="card"><strong className="big">In the CRM</strong>{[['Tagged “Practice”', 0.9], ['Needs: General practitioner', 2.8], ['When: tomorrow', 4.7], ['With: a coordinator', 5.3]].map(([t, d]) => <span key={t} className="field up" style={at(Number(d))}>{t}</span>)}</div>
+    <div className="chat">{[['them', starters[0][0], 0.3], ['us', steps.place.say, 1.1], ['them', 'Pretoria', 2.2], ['us', steps.when.say, 3], ['them', 'Tomorrow', 4.1]].map(([who, t, d]) => <p key={t} className={`${who} pop`} style={at(Number(d))}>{t}</p>)}</div>
+    <div className="card"><strong className="big">In the CRM</strong>{[['Tagged “Practice”', 0.9], ['GP needed in: Pretoria', 2.8], ['When: tomorrow', 4.7], ['With: a coordinator', 5.3]].map(([t, d]) => <span key={t} className="field up" style={at(Number(d))}>{t}</span>)}</div>
   </div>
 }
 

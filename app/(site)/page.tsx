@@ -15,16 +15,16 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
       <HeroFilm>
-        <h1>Open shifts, filled by verified locums</h1>
-        <p>LocumStaff connects South African practices with checked health professionals, in all nine provinces.</p>
+        <h1>GP shifts, filled by verified locums</h1>
+        <p>LocumStaff connects South African practices with checked locum GPs, in all nine provinces.</p>
         <div className="actions">
-          <Link className="btn btn-gold" href="/practices/">Find a locum</Link>
-          <Link className="btn btn-outline" href="/locums/">Find shifts</Link>
+          <Link className="btn btn-gold" href="/practices/">Find a locum GP</Link>
+          <Link className="btn btn-outline" href="/locums/">Find GP shifts</Link>
         </div>
       </HeroFilm>
 
       <section className="week"><div className="wrap">
-        <div className="intro"><h2>Watch a week fill up</h2><p>Each gap goes to someone registered for the work.</p></div>
+        <div className="intro"><h2>Watch a week fill up</h2><p>Each gap goes to a registered GP.</p></div>
         <Roster />
       </div></section>
 
@@ -36,15 +36,15 @@ export default function Home() {
       </section>
 
       <section className="section wrap">
-        <div className="intro"><h2>Who we staff</h2><p>Turn a card over to see what to have ready.</p></div>
-        <FlipCards />
+        <div className="intro"><h2>When you need a GP</h2><p>Turn a card over to see what to have ready.</p></div>
+        <FlipCards who="practices" />
       </section>
 
       <section className="photo-band">
-        <img src="/img/hero.webp" alt="A surgeon in blue scrubs standing in an operating theatre" loading="lazy" />
+        <img src="/img/listening.webp" alt="A doctor fitting a stethoscope to her ears" loading="lazy" />
         <div className="wrap video-copy">
           <h2>Checked before they reach your front desk</h2>
-          <p>We review identity, council registration and documents before a locum can take a booking, and we track expiry dates after that.</p>
+          <p>We review identity, HPCSA registration and documents before a locum can take a booking, and we track expiry dates after that.</p>
           <Link className="btn btn-gold" href="/practices/">See what we check</Link>
         </div>
       </section>
@@ -63,7 +63,7 @@ export default function Home() {
           <div className="phone"><img src="/img/app-welcome.webp" alt="The LocumStaff app welcome screen" loading="lazy" /></div>
           <div>
             <h2>Your shifts, on your phone</h2>
-            <p>Browse shifts by specialty, place and rate. Apply with one tap, get booking alerts, and reuse the documents you have already uploaded.</p>
+            <p>Browse GP shifts by place and rate. Apply with one tap, get booking alerts, and reuse the documents you have already uploaded.</p>
             <div className="actions"><a className="btn btn-dark" href={site.ios}>App Store</a><a className="btn btn-dark" href={site.android}>Google Play</a></div>
           </div>
         </div>

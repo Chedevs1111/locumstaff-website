@@ -25,9 +25,8 @@ export function EnquiryForm({ kind }: { kind: 'contact' | 'group' }) {
       <label>Email address<input name="email" type="email" required autoComplete="email" /></label>
       <label>Phone number (optional)<input name="phone" type="tel" autoComplete="tel" /></label>
       {kind === 'group' && <div className="form-row">
-        <label>Profession<select name="profession"><option>General practitioner</option><option>Nurse</option><option>Pharmacist</option><option>Dentist</option><option>Other</option></select></label>
         <label>City<input name="city" required /></label>
-        <label>How many locums?<input name="count" type="number" min="1" defaultValue="1" required /></label>
+        <label>How many GPs?<input name="count" type="number" min="1" defaultValue="1" required /></label>
         <label>For how many days?<input name="days" type="number" min="1" defaultValue="1" required /></label>
       </div>}
       <label>{kind === 'group' ? 'Other cities, dates or notes (optional)' : 'How can we help?'}<textarea name="message" rows={4} required={kind === 'contact'} /></label>

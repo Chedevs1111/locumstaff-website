@@ -22,14 +22,14 @@ export const nav = [
 
 export const steps = {
   practices: [
-    ['Create your account', 'Register your practice or facility and verify your details.'],
-    ['Post the shift', 'Set the role, dates, specialty and what you will pay.'],
-    ['Review your matches', 'See verified practitioners who fit the shift.'],
+    ['Create your account', 'Register your practice and verify your details.'],
+    ['Post the shift', 'Set the dates, hours, place and what you will pay.'],
+    ['Review your matches', 'See verified GPs who fit the shift.'],
     ['Confirm', 'Choose your locum, sign the agreement and get them in place.'],
   ],
   locums: [
-    ['Create your profile', 'Upload your registration, specialties and availability once.'],
-    ['Browse shifts', 'Filter locum and permanent roles by specialty, place and length.'],
+    ['Create your profile', 'Upload your registration, documents and availability once.'],
+    ['Browse shifts', 'Filter locum and permanent GP work by place and length.'],
     ['Apply with one tap', 'Your profile goes straight to the practice. No CV emails.'],
     ['Start work', 'Confirm the placement, receive your contract and go.'],
   ],

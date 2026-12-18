@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 const clips = ['reception', 'stethoscope']
 /** Each chapter explains one step of the service while its part of the film plays: clip, start and end (as a share of the clip). */
 const chapters: [number, number, number, string, string][] = [
-  [0, 0, 0.5, 'A practice needs cover', 'Post the shift with the role, dates and rate.'],
-  [0, 0.5, 1, 'We show who fits', 'Registered locums, with their documents checked.'],
+  [0, 0, 0.5, 'A practice needs cover', 'Post the GP shift with the dates and rate.'],
+  [0, 0.5, 1, 'We show who fits', 'Registered GPs, with their documents checked.'],
   [1, 0, 1, 'Your locum arrives', 'Booked, confirmed and ready to see patients.'],
 ]
 
