@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { site } from '@/lib/site'
 import { Deck, type Slide } from './Deck'
 import { ApplyScene, BoardScene, ConfirmScene, ExpiryScene, GapScene, GuardScene, InboxScene, MatchScene, OfferScene, PaperScene, PostScene, PrivateScene, RaceScene } from './Scenes'
+import { BrandScene, CostScene, LinkScene, ProfileScene, SortScene, StartScene, YesScene } from './WaScenes'
 
 const app: Slide[] = [
   { title: 'How LocumStaff works', text: 'From an open shift to a checked, booked locum, in six steps.' },
@@ -27,5 +28,18 @@ const crm: Slide[] = [
   { title: 'Three decisions before you go live', text: 'Which number to register with Meta, where the database is hosted, and who owns the inbox after hours.', actions: <><Link className="btn btn-gold" href="/crm/">Try the demo</Link><Link className="btn btn-outline" href="/present/app/">How the app works</Link></> },
 ]
 
+const wa: Slide[] = [
+  { title: 'LocumStaff on WhatsApp Business', text: 'A suggested look, the features to switch on, and how it links to the CRM.' },
+  { title: 'From a number to a name', text: 'The Listener, one name and one clear line replace an unknown number.', gain: 'People know who is writing before they open the chat.', scene: <BrandScene /> },
+  { title: 'A profile that answers first', text: 'What you do, when you’re open, where you are and how to stop messages.', gain: 'It asks people to keep patient details out of the chat.', scene: <ProfileScene /> },
+  { title: 'Four buttons start every chat', text: 'New visitors see clear choices instead of an empty screen.', gain: 'Nobody has to wonder what to type.', scene: <StartScene /> },
+  { title: 'The CRM sorts as people reply', text: 'Each answer becomes a tag, a note or a chat for one of your coordinators.', gain: 'Your team starts with the facts already there.', scene: <SortScene /> },
+  { title: 'Offers need one tap', text: 'A locum taps Yes or No, and the first Yes holds the shift.', gain: 'A coordinator still confirms every booking.', scene: <YesScene /> },
+  { title: 'How the two are linked', text: 'Meta passes each message to the CRM, and replies go back the same way.', gain: 'The CRM needs its own number, separate from the phone app.', scene: <LinkScene /> },
+  { title: 'What WhatsApp charges for', text: 'Prices depend on the type of message and the country. Meta can change them every quarter.', gain: 'Check Meta’s current South African rates first.', scene: <CostScene /> },
+  { title: 'Ready when you have a number', text: 'You need a verified Meta business account, a new number and the live CRM.', actions: <><Link className="btn btn-gold" href="/whatsapp-business/#try">Try the chat</Link><Link className="btn btn-outline" href="/crm/">Open the CRM demo</Link></> },
+]
+
 export const AppDeck = () => <Deck slides={app} exit="/" />
 export const CrmDeck = () => <Deck slides={crm} exit="/whatsapp/" />
+export const WaDeck = () => <Deck slides={wa} exit="/whatsapp-business/" />

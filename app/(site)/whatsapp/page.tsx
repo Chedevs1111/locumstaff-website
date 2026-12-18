@@ -23,6 +23,7 @@ export default function WhatsAppPage() {
       <div><h2>{c.title}</h2><p>{c.body}</p><p><strong>{c.gain}</strong></p><Link href={`/crm/#${c.view}`}>Try this screen</Link></div>
       <figure className="shot"><img src={`/crm/${c.view}.webp`} alt={`CRM screen: ${c.title}`} loading="lazy" width={1440} height={900} /></figure>
     </section>)}</div>
+    <section className="section wrap"><h2>The page your locums and practices will see</h2><p>A suggested WhatsApp Business profile, a chat menu you can try, and how both link to this CRM.</p><Link className="btn btn-dark" href="/whatsapp-business/">See the WhatsApp Business page</Link></section>
     <section className="section wrap"><h2>What we changed for healthcare staffing</h2><div className="table-scroll"><table><thead><tr><th>Area</th><th>wacrm, the open-source base</th><th>LocumStaff CRM</th></tr></thead><tbody>{compare.map(r => <tr key={r[0]}><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table></div></section>
   </>
 }
